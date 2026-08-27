@@ -4,7 +4,7 @@ import 'dotenv/config';
 
 export async function autoMigrateAndSeed() {
   try {
-    const db = drizzle(process.env.DATABASE_URL);
+    const db = drizzle(process.env.DATABASE_URL!);
 
     // Seed planets if table is empty
     const planetCount = await db.select().from(planets);

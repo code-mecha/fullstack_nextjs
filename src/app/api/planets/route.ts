@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
     const page = parseInt(searchParams.get('page') || '1');
     
     const pageLimit = 10;
-    let offset = (page - 1) * pageLimit;
+    const offset = (page - 1) * pageLimit;
     let next = false;
 
     // Get total count of planets
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
 
     // Transform results to match the expected API format
     const apiResults = results.map((element) => {
-      const planet: any = {};
+      const planet: Record<string, unknown> = {};
       planet.id = element.id;
       planet.name = element.name;
       planet.population = element.population;

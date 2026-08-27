@@ -3,10 +3,11 @@ import { db, schema } from '@/db';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const personId = parseInt(params.id);
+    const { id } = await params;
+    const personId = parseInt(id);
     
     if (isNaN(personId)) {
       return NextResponse.json(

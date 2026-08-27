@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
     const page = parseInt(searchParams.get('page') || '1');
     
     const pageLimit = 10;
-    let offset = (page - 1) * pageLimit;
+    const offset = (page - 1) * pageLimit;
     let next = false;
     
     // Get total count of people
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
 
     // Transform results to match the expected API format
     const apiResults = results.map((element) => {
-      const person: any = {};
+      const person: Record<string, unknown> = {};
       person.id = element.id;
       person.name = element.name;
       person.gender = element.gender;
